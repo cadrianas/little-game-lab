@@ -162,6 +162,8 @@
   @keyframes shake { 25%{transform:translate(-53%,-50%)}75%{transform:translate(-47%,-50%)} }
   @keyframes pop { 0%{transform:translate(-50%,-50%) scale(.9)}65%{transform:translate(-50%,-50%) scale(1.06)} }
   @keyframes confetti-fall { to { transform: translate(var(--drift),110vh) rotate(var(--spin)); opacity: .9; } }
+  /* phone: fit the whole game in one screen, no page scrolling */
+  @media(max-width:600px){html,body{height:100%;overflow:hidden}.shell{height:100dvh;display:flex;flex-direction:column;padding:max(.4rem,env(safe-area-inset-top)) .6rem max(.4rem,env(safe-area-inset-bottom))}.masthead{margin-bottom:.4rem}.card{flex:1;min-height:0;display:flex;flex-direction:column;padding:.7rem}#playView{flex:1;min-height:0;display:flex;flex-direction:column;gap:.3rem}.prompt h2,.method-note,.source{display:none}.prompt{margin:0}.orbit{flex:1;height:auto!important;min-height:0;margin:0 auto;width:100%}.feedback{min-height:1.6rem}.signal{width:6.3rem!important;min-height:3.6rem!important}.center{width:8.4rem!important;min-height:8rem!important;padding:.6rem!important}.anchor{font-size:.8rem!important}.band{font-size:.55rem!important}.answer{font-size:.72rem!important;letter-spacing:0}.answer::placeholder{letter-spacing:0}.center-label{font-size:.5rem!important;white-space:nowrap}}
   @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
   @media (max-width:900px){
     .orbit:has(.guess-probes:not([hidden])){margin-bottom:6.2rem}

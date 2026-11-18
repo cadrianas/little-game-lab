@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0c1726">
-<meta name="description" content="Four experimental daily games. Play them and help decide what we should build next.">
+<meta name="description" content="Thirteen experimental games. Play them and help decide what we should build next.">
 <title>Little Game Lab — Friends Playtest</title>
 <style>
   :root{--night:#0c1726;--paper:#f5f1e7;--ink:#122033;--muted:#69727c;--line:#d4d2c9;--lime:#c5ec67;--coral:#f47d67;--sky:#7fcbe0;--gold:#f2c85b}
@@ -17,7 +17,7 @@
   .intro{max-width:38rem;margin:1.3rem 0 2.2rem;color:#aebdca;font-size:clamp(1rem,2.4vw,1.2rem);line-height:1.55}
   .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
   .game{--accent:var(--lime);position:relative;min-height:19rem;display:flex;flex-direction:column;padding:clamp(1.25rem,4vw,2rem);overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:1.5rem;background:var(--paper);color:var(--ink);box-shadow:0 1rem 3rem rgba(0,0,0,.22)}
-  .game:nth-child(2){--accent:var(--sky)}.game:nth-child(3){--accent:var(--gold)}.game:nth-child(4){--accent:var(--coral)}
+  .game:nth-child(2){--accent:var(--sky)}.game:nth-child(3){--accent:var(--gold)}.game:nth-child(4){--accent:var(--coral)}.game:nth-child(5){--accent:#ae91df}.game:nth-child(6){--accent:#badd75}.game:nth-child(7){--accent:#91f7a8}.game:nth-child(8){--accent:#f0dc77}
   .game::after{content:"";position:absolute;width:11rem;height:11rem;right:-4rem;top:-4rem;border:2rem solid var(--accent);border-radius:50%;opacity:.22}
   .number{width:2.4rem;height:2.4rem;display:grid;place-items:center;border-radius:50%;background:var(--accent);font-weight:900}
   h2{margin:1.5rem 0 .35rem;font-size:clamp(1.6rem,4vw,2.25rem);letter-spacing:-.045em}
@@ -36,12 +36,21 @@
 <main>
   <p class="eyebrow">Friends-only prototype collection</p>
   <h1>Little Game Lab</h1>
-  <p class="intro">Four daily-game experiments. Try whichever one catches your eye, then tell us where you got confused, where you smiled, and whether you wanted another round.</p>
+  <p class="intro">Thirteen game experiments. Try whichever one catches your eye, then tell us where you got confused, where you smiled, and whether you wanted another round.</p>
   <section class="games" aria-label="Games available for playtesting">
     <article class="game"><span class="number">01</span><h2>Word Orbit</h2><p>Find the word connected to every clue by intersecting letter relationships.</p><div class="meta"><span>Words</span><span>Deduction</span><span>5 rounds</span></div><a class="play" href="word-orbit/prototype.html">Play Word Orbit →</a></article>
     <article class="game"><span class="number">02</span><h2>World Orbit</h2><p>Triangulate a hidden country from distance signals sent around the world.</p><div class="meta"><span>Geography</span><span>Navigation</span><span>5 countries</span></div><a class="play" href="world-orbit/prototype.html">Play World Orbit →</a></article>
     <article class="game"><span class="number">03</span><h2>Letter Economy</h2><p>Build the longest word you can while every letter has a price and the budget is tight.</p><div class="meta"><span>Words</span><span>Strategy</span><span>Daily challenge</span></div><a class="play" href="letter-economy/prototype.html">Play Letter Economy →</a></article>
     <article class="game"><span class="number">04</span><h2>Branching Ladder</h2><p>Change one letter at a time and discover one efficient path that reaches three targets.</p><div class="meta"><span>Words</span><span>Pathfinding</span><span>Branching puzzle</span></div><a class="play" href="branching-ladder/prototype.html">Play Branching Ladder →</a></article>
+    <article class="game"><span class="number">05</span><h2>Hidden Link</h2><p>Find five hidden words, watch the grid transform, and uncover the connection they share.</p><div class="meta"><span>Words</span><span>Pattern finding</span><span>No timer</span></div><a class="play" href="hidden-link/prototype.html">Play Hidden Link →</a></article>
+    <article class="game"><span class="number">06</span><h2>Firefly</h2><p>Place tiny lights across a moonlit garden and make every flower glow.</p><div class="meta"><span>Logic</span><span>Deduction</span><span>No guessing</span></div><a class="play" href="firefly/prototype.html">Play Firefly →</a></article>
+    <article class="game"><span class="number">07</span><h2>Moonlattice: Blight</h2><p>Read moonflower clues and send fireflies to seal hidden spores before the garden goes dark.</p><div class="meta"><span>Logic</span><span>Deduction</span><span>Gentle pressure</span></div><a class="play" href="signal-sweeper/prototype.html">Play Blight →</a></article>
+    <article class="game"><span class="number">08</span><h2>Moonlattice: Bloom</h2><p>Place fireflies around numbered moonflowers and make the entire garden glow.</p><div class="meta"><span>Logic</span><span>Placement</span><span>Reverse sweep</span></div><a class="play" href="moonlattice-bloom/prototype.html">Play Bloom →</a></article>
+    <article class="game" style="--accent:#b5c991"><span class="number">09</span><h2>A Little Sudoku Garden</h2><p>Choose a 6 × 6 morning garden or a 9 × 9 rainy greenhouse. Settle in and bring your plants into bloom.</p><div class="meta"><span>Sudoku</span><span>Cozy</span><span>No timer</span></div><a class="play" href="sudoku-garden/prototype.html">Play Sudoku Garden →</a></article>
+    <article class="game" style="--accent:#cfa0ac"><span class="number">10</span><h2>The Mending Room</h2><p>Guide three threads through a worn patch of cloth. Unpick, try again, and stitch a little quilt.</p><div class="meta"><span>Stitching</span><span>Logic</span><span>No timer</span></div><a class="play" href="mending-room/prototype.html">Play The Mending Room →</a></article>
+    <article class="game" style="--accent:#e2c78e"><span class="number">11</span><h2>Milo &amp; the Firefly Garden</h2><p>A quiet evening with Milo. Explore 365 moonlit gardens with optional cozy music.</p><div class="meta"><span>Logic</span><span>10 × 10</span><span>365 gardens</span></div><a class="play" href="milo-garden/index.html">Walk with Milo →</a></article>
+    <article class="game" style="--accent:#bd9991"><span class="number">12</span><h2>One More Cup</h2><p>A 9 × 9 sudoku notebook, rose-coloured threads, and rain at the cottage window.</p><div class="meta"><span>Stitch sudoku</span><span>Pencil notes</span><span>No timer</span></div><a class="play" href="one-more-cup/index.html">Pour a cup →</a></article>
+    <article class="game" style="--accent:#9aab89"><span class="number">13</span><h2>Little Window</h2><p>Follow Japanese sum clues through a 9 × 9 sudoku and uncover a tiny teacup picture.</p><div class="meta"><span>Sudoku + picture logic</span><span>Gentle hints</span><span>No timer</span></div><a class="play" href="little-window/index.html">Find the picture →</a></article>
   </section>
   <footer><span>Early prototypes—rough edges are useful feedback.</span><span>Your progress stays in your browser.</span></footer>
 </main>

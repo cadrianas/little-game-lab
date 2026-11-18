@@ -1,0 +1,26 @@
+<nav class="app-navigation" aria-label="Main navigation">
+  <button type="button" data-view="home" aria-current="page"><span>Home</span></button>
+  <button type="button" data-view="levels"><span>Levels</span></button>
+  <button type="button" id="openSettings"><span>Settings</span></button>
+</nav>
+<section id="campaignHome" class="app-view home-view" aria-labelledby="homeTitle">
+  <h2 id="homeTitle">Milo<span>&amp; the Firefly Garden</span></h2>
+  <div class="home-art"><img src="milo-sitting.png" alt="Milo, an Irish setter puppy, watching a firefly"></div>
+  <div class="home-copy">
+    <button class="home-continue" id="homeContinue"><span id="homeContinueLabel">Play · Level 1</span><span aria-hidden="true">→</span></button>
+    <p id="homeNextLevel" class="next-level-label">Lantern Meadow</p>
+    <button class="browse-link" id="homeBrowse">Choose a level</button>
+    <div class="journey-summary"><span id="homeProgress">Completed</span><span id="homeProgressNumber">0 / 365</span></div>
+  </div>
+</section>
+<section id="campaignLevels" class="app-view levels-view" hidden aria-labelledby="levelsTitle">
+  <div class="view-heading"><div><h2 id="levelsTitle" tabindex="-1">The garden path</h2></div><button id="findCurrent" class="soft-button">Current level</button></div>
+  <div class="level-legend"><span>✓ Complete</span><span>Ready to play</span><span>· Locked</span></div>
+  <div class="path-toolbar"><p id="chapterStatus" class="level-count">365 levels available</p><label for="pathJump">Go to<select id="pathJump"></select></label></div>
+  <div id="levelGrid" class="level-grid garden-map" role="group" aria-label="Garden path, starting at level 1" tabindex="0"></div>
+  <div class="path-dock"><div><strong id="pathCurrentLabel">Level 1</strong><span id="pathCurrentName">Lantern Meadow</span></div><button id="pathPlay">Play level 1 →</button></div>
+  <details class="upcoming-levels"><summary>More levels</summary><p>Levels 366–700 are planned.</p></details>
+</section>
+<dialog id="campaignSettings" class="app-settings" aria-labelledby="settingsTitle"><div class="settings-heading"><div><h2 id="settingsTitle">Settings</h2></div><button id="closeSettings" aria-label="Close settings">×</button></div><div id="settingsMusic"></div><p>Progress is saved on this device.</p><button id="settingsHowTo" class="soft-button">How to play</button></dialog>
+
+<dialog id="resetConfirmation" class="app-settings" aria-labelledby="resetTitle"><h2 id="resetTitle">Restart this level?</h2><p>This clears the board and notes for this level. Completed levels stay unlocked.</p><div class="reset-actions"><button id="cancelRestart" class="soft-button" autofocus>Keep playing</button><button id="confirmRestart" class="action primary">Restart level</button></div></dialog>

@@ -1,4 +1,5 @@
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Branching Ladder</title>
 <script>
   if (new URLSearchParams(location.search).has("verify")) {
@@ -575,6 +576,9 @@
   .foot p { margin: 0 0 .5rem; }
   .foot p:last-child { margin-bottom: 0; }
 
+  /* phone: fit the whole game in one screen, no page scrolling */
+  .scrollarea{display:contents}
+  @media(max-width:30rem){html,body{height:100%;overflow:hidden}.wrap{height:100dvh;padding:max(.5rem,env(safe-area-inset-top)) 1rem max(.5rem,env(safe-area-inset-bottom));gap:.5rem;overflow:hidden}.tagline,.foot,.mode-rule{display:none}.masthead h1{font-size:1.25rem}.scrollarea{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:1rem;overscroll-behavior:contain}.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem .6rem;padding:.6rem .8rem}.score .row{flex-direction:column;gap:.1rem;font-size:.7rem}.score .row:nth-child(3),.score .row:nth-child(5){display:none}.score .actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.35rem;min-width:0}.score .actions button{padding:.4rem .6rem;font-size:.75rem}.brief{padding:.6rem .8rem;gap:.35rem}.wrap{position:relative}.archivebar{position:absolute;top:max(.5rem,env(safe-area-inset-top));right:1rem;margin:0;padding:0;border:0}.history-stats{display:none}.masthead{padding:0}}
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
   }
@@ -664,6 +668,7 @@
     <div class="note" id="note" role="status" aria-live="polite">&nbsp;</div>
   </div>
 
+  <div class="scrollarea">
   <div>
     <div class="tree" id="tree"></div>
     <div class="tree-summary" id="treeSummary" role="status" aria-live="polite"></div>
@@ -698,6 +703,8 @@
     <div class="label">Hints <span id="hintProgress"></span></div>
     <ol class="hint-list" id="hintList"></ol>
   </section>
+
+  </div>
 
   <section class="score">
     <div class="row"><span>Rungs used</span><b id="rungs">0</b></div>

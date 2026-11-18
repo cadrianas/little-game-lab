@@ -862,6 +862,9 @@
     .stat-grid { grid-template-columns: repeat(2, 1fr); }
   }
 
+  /* phone: fit the whole game in one screen, no page scrolling */
+  .sheet{display:contents}.more-btn,.sheet-close{display:none}
+  @media(max-width:32rem){html,body{height:100%;overflow:hidden}.wrap{height:100dvh;padding:max(.5rem,env(safe-area-inset-top)) 1rem max(.5rem,env(safe-area-inset-bottom));gap:.6rem;overflow:hidden}.tagline{display:none}.daybar{padding-block:.35rem}.shelf{padding-block:.5rem}.actions{flex-wrap:nowrap}.actions .bank{flex-basis:auto;flex:2}.actions button{padding-inline:.5rem}.result{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem .6rem;padding:.7rem .9rem}.result>.label{display:none}.result .row{flex-direction:column;gap:.1rem}.result .hintbox,.result .actions{grid-column:1/-1}.result .hintbox{min-height:0;padding:.4rem .6rem}.more-btn{display:block;width:100%;padding:.7rem;border:1px solid var(--rule);border-radius:.6rem;background:var(--card);color:var(--ink);font:inherit;font-weight:600}.sheet{display:none;position:fixed;inset:0;z-index:50;overflow:auto;background:var(--paper);padding:max(.75rem,env(safe-area-inset-top)) 1rem 2rem;flex-direction:column;gap:1.25rem}body.sheet-open .sheet{display:flex}.masthead .eyebrow{display:none}.result .row{font-size:.7rem;align-items:flex-start}.result .row span{white-space:nowrap}.result .row b{font-size:.78rem;white-space:nowrap}.composer{gap:.4rem;padding:.7rem .9rem}.composer .draft{min-height:2.6rem}.composer .note{min-height:1rem}.result .hintbox{font-size:.72rem;line-height:1.35}.sheet-close{display:block;position:sticky;top:0;align-self:flex-end;padding:.5rem 1rem;border:1px solid var(--rule);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-weight:600}}
   @media (prefers-reduced-motion: reduce) {
     .celebration { display: none; }
   }
@@ -925,6 +928,9 @@
     </div>
   </section>
 
+  <button class="more-btn" id="moreBtn" type="button">Side challenge · banked words · stats</button>
+  <div class="sheet" id="sheet">
+  <button class="sheet-close" id="sheetClose" type="button">Close</button>
   <section class="basket" aria-labelledby="challengeLabel">
     <div class="basket-head">
       <span class="label" id="challengeLabel">Side challenge</span>
@@ -959,7 +965,9 @@
     <p>Optional side challenge: find any affordable words needed to fill each length goal. There is no hidden word list.</p>
     <p id="modeNote">Prices shift from day to day: sometimes familiar letters are bargains, and sometimes they are luxuries.</p>
   </footer>
+  </div>
 </div>
+<script>document.getElementById("moreBtn").onclick=()=>document.body.classList.add("sheet-open");document.getElementById("sheetClose").onclick=()=>document.body.classList.remove("sheet-open");</script>
 <div class="celebration" id="celebration" aria-hidden="true"></div>
 
 <script>

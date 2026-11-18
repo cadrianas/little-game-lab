@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f4e9">
+  <meta name="description" content="A quiet 6×6 Sudoku. Solve a row, grow a little garden, and take your time.">
+  <title>A Little Sudoku Garden</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232c594a'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-size='24'%3E✿%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="puzzles.js" defer></script>
+  <script src="calendar.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <header><a href="../index.html">← Little Game Lab</a><span>NO HURRY. JUST GROW.</span><button id="sound" aria-pressed="false">Sound off</button></header>
+  <nav class="places" aria-label="Choose your garden"><a href="prototype.html" aria-current="page">Morning Garden · 6 × 6</a><a href="greenhouse.html">Rainy Greenhouse · 9 × 9</a></nav>
+  <main>
+    <section class="puzzle" aria-labelledby="title">
+      <div class="eyebrow">A MOMENT TO YOURSELF</div>
+      <h1 id="title">A Little<br><em>Sudoku Garden</em></h1>
+      <div class="daily-picker" aria-label="Choose a daily puzzle">
+        <button id="previous-day" aria-label="Previous garden">‹</button>
+        <label><span id="day-number">Your daily garden</span><input id="puzzle-date" type="date" aria-label="Puzzle date"></label>
+        <button id="next-day" aria-label="Next garden">›</button>
+        <button id="today">Today</button>
+      </div>
+      <div class="puzzle-label"><span>The morning garden</span><span>6 × 6 · gentle</span></div>
+      <div id="board" role="group" aria-label="Sudoku puzzle, six rows and six columns"></div>
+      <div id="numbers" class="numbers" aria-label="Choose a number"></div>
+      <div class="tools"><button id="notes" aria-pressed="false">✎ Pencil</button><button id="erase">Erase</button><button id="undo">↶ Undo</button><button id="hint">A little hint</button></div>
+      <p id="message" role="status" aria-live="polite">Pick an empty square. Let’s plant the first number.</p>
+      <button id="next-garden" class="next-garden" hidden>Next garden →</button>
+    </section>
+    <aside class="garden" aria-label="Your growing garden">
+      <div class="garden-view" aria-label="Your growing garden">
+      <div class="garden-top"><span>YOUR LITTLE PATCH</span><span id="progress">0 of 6 rows in bloom</span></div>
+      <div class="garden-art" id="art" style="background-image:url('garden.webp')"><div class="bloom-strip" id="blooms" aria-hidden="true"></div></div>
+      </div>
+      <div class="garden-copy"><span class="eyebrow" id="season">THE FIRST SEEDS</span><h2 id="garden-title">Good things<br>take a little time.</h2><p id="garden-text">Each completed row brings a little more life to your garden.</p><div class="progress-track" role="progressbar" aria-label="Rows in bloom" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div id="progress-fill"></div></div></div>
+      <details><summary>How to tend your garden</summary><p>Fill each row, column, and outlined 2 × 3 box with the numbers 1–6, once each.</p><p>Use Pencil to leave possible numbers. A little hint explains a next step. There’s no timer, and every square can be solved without guessing. A new garden is selected each day. Use the date to revisit or explore any of the 365 puzzles; each saves separately.</p><p>Keyboard: 1–6 to write, arrows to move, P for pencil, Delete to erase, Ctrl/⌘ Z to undo.</p></details>
+      <div class="garden-footer"><span id="save-status">Saved here as you go.</span><button id="restart">Start over</button></div>
+    </aside>
+  </main>
+  <footer>A small puzzle. A little room to breathe.</footer>
+</body>
+</html>

@@ -8,3 +8,11 @@ switchyard/
 
 # Unrelated design export
 split-decision-social-preview.png
+
+# Local Claude Code settings
+.claude/
+
+# Generated builds (recreate with the build scripts)
+sudoku-garden/portal/
+sudoku-garden/portal.zip
+milo-garden/milo-firefly-garden.zip
