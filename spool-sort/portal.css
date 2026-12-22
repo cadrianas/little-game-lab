@@ -1,0 +1,15 @@
+/* Portal-only additions (CrazyGames build). */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+header .brand{font:italic 1rem Georgia,serif;color:var(--ink)}
+.ad-shield{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#f6f0e6cc;font:italic 1.1rem Georgia,serif;color:var(--muted)}
+.ad-shield[hidden]{display:none}
+/* Desktop/landscape: CrazyGames shows the game in a ~16:9 frame, so fit one
+   screen with no page scroll. */
+@media(min-width:821px){
+html,body{height:100%;overflow:hidden}
+header{padding:10px 24px}
+main{padding-top:0}
+body>footer{display:none}
+#board{--bobbin:clamp(18px,calc(((100dvh - 250px) / var(--rows) - 32px) / 5.25),46px)}
+.side details{max-height:30dvh;overflow:auto}
+}

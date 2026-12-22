@@ -13,4 +13,21 @@ html=html.replace('A Little Game Lab prototype · Progress stays on this device'
 html=html.replace('</head>','<link rel="stylesheet" href="milo.css"><link rel="stylesheet" href="standalone.css">\n</head>')
 html=html.replace('</body>','<script src="milo.js"></script><script src="standalone.js"></script><script src="music.js"></script><script src="celebration.js"></script>\n</body>')
 (ROOT/'index.html').write_text(html)
-print('Built standalone Milo garden.')
+campaign=json.loads((ROOT/'campaign.json').read_text())
+assert campaign['version']==1 and len(campaign['puzzleIds'])==365
+assert len(set(campaign['puzzleIds']))==365
+by_id={p['id']:p for p in bank['puzzles']}
+assert all(i in by_id and not by_id[i].get('challengeRating') for i in campaign['puzzleIds'])
+app_bank={'version':2,'puzzles':[by_id[i] for i in campaign['puzzleIds']]}
+app=html.replace('const DATA='+json.dumps(bank,separators=(',',':'))+';', 'const DATA='+json.dumps(app_bank,separators=(',',':'))+';\nconst CAMPAIGN='+json.dumps(campaign,separators=(',',':'))+';')
+a=app.index('  <div class="difficulty-choice"');b=app.index('  <div class="music-controls"',a)
+app=app[:a]+'''  <nav class="garden-library" aria-label="Campaign levels"><label for="gardenSelect">Your levels<select id="gardenSelect"></select></label><span id="collectionProgress"></span><button class="action secondary" id="continueCampaign">Continue</button></nav>
+'''+app[b:]
+app=app.replace('milo:garden:results:v1','milo:campaign:unused-results:v1')
+app=app.replace('<body class="wide">','<body class="wide campaign">').replace('</head>','<link rel="stylesheet" href="campaign.css">\n</head>')
+app=app.replace('<script src="standalone.js"></script>','')
+app=app.replace('  <section class="card">',(ROOT/'app-shell.html').read_text()+'\n  <section class="card" id="campaignPlay" hidden>')
+app=app.replace('</body>','<script src="campaign-model.js"></script><script src="campaign.js"></script><script src="campaign-ui.js"></script>\n</body>')
+app=app.replace('An evening with Milo · Your progress stays on this device','Progress stays on this device')
+(ROOT/'app.html').write_text(app)
+print('Built standalone Milo garden and sequential app edition.')

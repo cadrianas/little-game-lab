@@ -1,0 +1,32 @@
+/* Portal-only additions (CrazyGames build). */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+header .brand{font:italic 1rem Georgia,serif;color:var(--ink)}
+.ad-shield{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#f6f4e9cc;font:italic 1.1rem Georgia,serif;color:var(--muted)}
+.ad-shield[hidden]{display:none}
+/* Shown for the moment the SDK starts up, before game.js fills the board. */
+#board:empty{grid-template-columns:1fr;aspect-ratio:1;place-items:center}
+#board:empty::after{content:'Opening the garden…';font:italic 1.05rem Georgia,serif;color:var(--muted)}
+/* Desktop/landscape: CrazyGames shows the game in a ~16:9 frame, so fit one
+   screen with no page scroll. The board fills the height on the left; the
+   picker, number pad, tools, message, Next and garden stack on the right. */
+@media(min-width:761px){
+html,body{height:100%;overflow:hidden}
+body{height:100dvh;display:flex;flex-direction:column}
+header{flex:none;max-width:none;width:100%;padding:6px 20px}header button{padding:6px 14px}
+.places{flex:none;margin:0 auto 10px}.places a{padding:6px 12px}
+body>footer{display:none}
+main{flex:1;min-height:0;width:calc(100% - 40px);max-width:1120px;margin:0 auto 14px;display:grid;grid-template-columns:auto minmax(280px,400px);grid-auto-rows:min-content;column-gap:clamp(20px,4vw,48px);row-gap:10px;justify-content:center;align-content:start}
+.puzzle{display:contents}
+.puzzle>.eyebrow,.puzzle>h1,.puzzle-label{display:none}
+#board{grid-column:1;grid-row:1/span 7;width:min(calc(100dvh - 128px),56vw,640px)}
+.daily-picker,.numbers,.tools,#message,.next-garden,.garden{grid-column:2;margin:0}
+.numbers{gap:6px}.numbers button{min-height:44px}
+#message{min-height:2.4em;font-size:.85rem;line-height:1.4}
+.garden{position:static;border-radius:16px;align-self:start}
+.garden-view .garden-top{margin:10px 16px 0}
+.garden-art{height:clamp(48px,10vh,140px);margin-top:6px}
+.garden-copy{display:none}
+details{margin:0 16px;padding:10px 0}
+.garden-footer{padding:8px 16px 12px}
+body[data-mode=greenhouse] .numbers{gap:4px}
+}

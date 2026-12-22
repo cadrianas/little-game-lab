@@ -372,6 +372,8 @@
   .pop { animation: pop .42s ease-out; }
   @keyframes shake { 25% { transform: translate(-53%,-50%); } 75% { transform: translate(-47%,-50%); } }
   @keyframes pop { 0% { transform: translate(-50%,-50%) scale(.9); } 65% { transform: translate(-50%,-50%) scale(1.06); } }
+  /* phone: fit the whole game in one screen, no page scrolling */
+  @media(max-width:580px){html,body{height:100%;overflow:hidden}.shell{height:100dvh;display:flex;flex-direction:column;padding:max(.4rem,env(safe-area-inset-top)) .6rem max(.4rem,env(safe-area-inset-bottom))}.masthead{margin-bottom:.4rem}.game-card{flex:1;min-height:0;display:flex;flex-direction:column;padding:.7rem .8rem}#playView{flex:1;min-height:0;display:flex;flex-direction:column;gap:.3rem}.prompt h2,.legend,.footer-note,.source{display:none}.prompt{margin:0}.orbit{flex:1;height:auto;min-height:0;margin:0 auto;width:100%}.feedback{min-height:1.6rem}.clue{width:6.3rem!important;min-height:3.6rem!important}.center{width:8.4rem!important;min-height:8rem!important;padding:.6rem!important}.clue-word{font-size:1rem!important;letter-spacing:.04em}.relation{font-size:.5rem!important;letter-spacing:.04em;text-align:center}.answer-input{font-size:1.1rem!important}.submit{margin-top:.4rem;padding:.4rem .7rem}}
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
   @media (max-width: 580px) {

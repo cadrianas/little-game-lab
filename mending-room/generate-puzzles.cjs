@@ -1,0 +1,12 @@
+const fs=require('fs'),path=require('path');
+const patches=require('./original-patches.cjs');let seed=194733;
+function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+// Ignore thread names, direction, rotations and reflections when checking novelty.
+function signature(p){const n=p.size;return Array.from({length:8},(_,k)=>p.paths.map(r=>{let ends=[r[0],r.at(-1)].map(i=>{let x=i%n,y=Math.floor(i/n);if(k>=4)x=n-1-x;for(let j=0;j<k%4;j++)[x,y]=[n-1-y,x];return y*n+x;}).sort((a,b)=>a-b);return `${ends}:${r.length}`;}).sort().join('|')).sort()[0];}
+const seen=new Set(patches.map(signature));
+function route(n){const adj=Array.from({length:n*n},(_,i)=>[i-n,i+n,i-1,i+1].filter(j=>j>=0&&j<n*n&&Math.abs(i%n-j%n)+Math.abs(Math.floor(i/n)-Math.floor(j/n))===1));let budget=80000;const walk=[Math.floor(rand()*n*n)],used=new Set(walk);function dfs(){if(--budget<=0)return false;if(walk.length===n*n)return true;const options=shuffle(adj[walk.at(-1)].filter(j=>!used.has(j))).sort((a,b)=>adj[a].filter(j=>!used.has(j)).length-adj[b].filter(j=>!used.has(j)).length);for(const j of options){used.add(j);walk.push(j);if(dfs())return true;walk.pop();used.delete(j);}return false;}return dfs()?walk:null;}
+const objects=['linen napkin','woollen scarf','market tote','pillowcase','work apron','cardigan sleeve','picnic cloth','shirt collar','tea towel','travel blanket','winter mitten','book pouch'];
+while(patches.length<365){const n=patches.length%3===0?4:5,w=route(n);if(!w)continue;const min=n===4?4:6,a=min+Math.floor(rand()*(n*n-min*3+1)),b=min+Math.floor(rand()*(n*n-a-min*2+1));const p={id:`patch-${String(patches.length+1).padStart(3,'0')}`,name:`The ${objects[(patches.length-3)%objects.length]}`,size:n,story:'A few patient stitches. Something loved, ready to be used again.',paths:[w.slice(0,a),w.slice(a,a+b),w.slice(a+b)]};const key=signature(p);if(seen.has(key))continue;seen.add(key);patches.push(p);}
+fs.writeFileSync(path.join(__dirname,'puzzles.js'),"'use strict';\n// Generated offline; preserve IDs and order for saved player progress.\nconst PATCHES="+JSON.stringify(patches)+";\nif(typeof module!=='undefined')module.exports=PATCHES;\n");
+console.log(`Generated ${patches.length} patches; no equivalent endpoint/length clues under rotation, reflection or thread relabelling.`);
