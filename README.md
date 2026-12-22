@@ -1,6 +1,6 @@
 # Little Game Lab
 
-A friends-and-family playtest hub for thirteen experimental games:
+A friends-and-family playtest hub for fifteen experimental games:
 
 - Word Orbit
 - World Orbit
@@ -24,3 +24,7 @@ server is required.
 - One More Cup — 9 × 9 stitch sudoku at `one-more-cup/index.html`
 
 - Little Window — Japanese sums sudoku with a hidden picture at `little-window/index.html`
+
+- Spool Sort — fair thread-sorting puzzle at `spool-sort/prototype.html`
+
+- Milo Investigates — cozy garden mysteries (10 cases) at `milo-mystery/prototype.html`

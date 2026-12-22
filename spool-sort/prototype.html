@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#efe6d9">
+  <meta name="description" content="A gentle thread-sorting puzzle from the Mending Room. No lives, no timers, free undo, and a free rewind whenever you get tangled.">
+  <title>Spool Sort</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2379414d'/%3E%3Crect x='9' y='7' width='14' height='3' rx='1.5' fill='%23e8cfa4'/%3E%3Crect x='11' y='10' width='10' height='12' fill='%23f4b860'/%3E%3Crect x='9' y='22' width='14' height='3' rx='1.5' fill='%23e8cfa4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="levels.js" defer></script>
+  <script src="core.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <header><a href="../index.html">← Little Game Lab</a><span class="tagline">NO LIVES. NO TIMERS. JUST THREAD.</span><button id="sound" aria-pressed="false">Sound off</button></header>
+  <main>
+    <section class="play" aria-labelledby="level-title">
+      <div class="level-head">
+        <div><p class="eyebrow" id="chapter-label">CHAPTER 1 · LINEN</p><h1 id="level-title">Spool Sort</h1></div>
+        <span id="move-count" class="move-count">0 moves</span>
+      </div>
+      <div class="board-wrap">
+        <div id="board" role="group" aria-label="Thread pegs"></div>
+        <div id="done-card" class="done-card" hidden>
+          <p class="eyebrow">ALL WOUND</p>
+          <h2 id="done-title">Neatly sorted.</h2>
+          <p id="done-text"></p>
+          <button id="next" class="next">Next level →</button>
+        </div>
+      </div>
+      <p id="message" role="status" aria-live="polite">Tap a peg to lift its top thread, then tap where it should go.</p>
+      <div class="tools">
+        <button id="undo">↶ Undo</button>
+        <button id="hint">Show a move</button>
+        <button id="restart">Start over</button>
+        <button id="rewind" class="rewind" hidden>⟲ Rewind</button>
+      </div>
+    </section>
+    <aside class="side">
+      <div class="basket">
+        <div class="basket-head"><button id="chapter-prev" aria-label="Previous chapter">‹</button><h2 id="chapter-name">Linen</h2><button id="chapter-next" aria-label="Next chapter">›</button></div>
+        <p class="basket-count" id="basket-count">0 of 25 wound</p>
+        <div id="levels" class="levels" aria-label="Choose a level"></div>
+      </div>
+      <details>
+        <summary>How to sort</summary>
+        <p>Every peg holds up to four bobbins. Tap a peg to lift its top thread, then tap another peg to set it down. A thread can go on an empty peg or on the same colour.</p>
+        <p>Finish when each peg holds one colour. Undo is free and unlimited. If the board can no longer be finished, you’ll see a note and a free rewind back to the last spot that still works.</p>
+        <p>Keyboard: Tab or arrow keys between pegs, Enter to lift and place, Z to undo, H for a move.</p>
+        <label class="toggle"><input id="warnings" type="checkbox" checked> Tell me when I’m tangled</label>
+      </details>
+      <p id="saved" class="saved">Your progress stays here when you leave.</p>
+    </aside>
+  </main>
+  <footer>A little order, one colour at a time.</footer>
+</body>
+</html>
